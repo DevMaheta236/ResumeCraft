@@ -1,0 +1,219 @@
+{% extends "template_layout.html" %}
+{% load resume_filters %}
+
+{% block template_style %}
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+}
+
+.resume{
+    max-width:950px;
+    margin:30px auto;
+    display:flex;
+}
+
+/* LEFT SIDEBAR */
+.sidebar{
+    width:35%;
+    background:#0f8b94;
+    color:#fff;
+    padding:30px 25px;
+}
+
+.profile-img{
+    width:100%;
+    height:auto;
+    margin-bottom:20px;
+}
+
+.sidebar h6{
+    text-transform:uppercase;
+    font-weight:700;
+    margin-top:25px;
+    border-bottom:1px solid rgba(255,255,255,0.5);
+    padding-bottom:6px;
+}
+
+.sidebar ul{
+    padding-left:18px;
+    font-size:14px;
+}
+
+.sidebar p{
+    font-size:14px;
+}
+
+/* RIGHT CONTENT */
+.content{
+    width:65%;
+    padding:40px;
+}
+
+.name{
+    font-size:36px;
+    font-weight:700;
+    color:#0f8b94;
+    margin-bottom:20px;
+}
+
+.section-title{
+    text-transform:uppercase;
+    font-weight:700;
+    border-bottom:2px solid #0f8b94;
+    padding-bottom:6px;
+    margin-top:25px;
+    margin-bottom:15px;
+}
+
+.content p, .content li{
+    font-size:14px;
+}
+
+.progress{
+    height:6px;
+}
+
+.progress-bar{
+    background:#0f8b94;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="resume" id="resume-container">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+
+            {% if image_url %}
+             <img src="{{ image_url }}" class="profile-img" alt="Profile">
+            {% endif %}
+        <p>📍 {{ personal_info.city }}, {{ personal_info.country }}&nbsp;{{ personal_info.pincode }}</p>
+        <p>📞 {{ personal_info.phone }}</p>
+        <p>✉ {{ personal_info.email }}</p>
+
+        {% if summary %}
+        <h6>Summary</h6>
+        <p style="text-align: justify;">
+            {{ summary.content }}
+        </p>
+        {% endif %}
+
+        {% if skills %}
+        <h6>Skills</h6>
+        <ul>
+            {% for skill in skills %}
+                <li class="text-capitalize">
+                    {{ skill.name }}&nbsp;({{ skill.level }})
+                </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+    </div>
+
+
+    <!-- RIGHT CONTENT -->
+    <div class="content">
+
+        <div class="name">
+            {{ personal_info.first_name|capfirst }}&nbsp;
+            {{ personal_info.last_name|capfirst }}
+        </div>
+
+
+        <!-- EXPERIENCE -->
+        {% if experiences %}
+        <div class="section-title">Experience</div>
+
+        {% for exp in experiences %}
+
+
+                {{ exp.start_month }}/{{ exp.start_year }} -
+                {% if exp.currently_working %}
+                    Current
+                {% else %}
+                    {{ exp.end_month }}/{{ exp.end_year }}
+                {% endif %}
+            <br>
+
+            <strong class="text-capitalize">
+                {{ exp.job_title }}&nbsp;{{ exp.employer }}
+            </strong> | {{ exp.city }}, {{ exp.country }}
+
+            {% if exp.job_summary %}
+                <p style="text-align: justify;" class="mt-2">{{exp.job_summary}}</p>
+            {% endif %}
+
+        {% endfor %}
+        {% endif %}
+
+
+
+        <!-- EDUCATION -->
+        {% if educations %}
+        <div class="section-title">Education and Training</div>
+
+        {% for edu in educations %}
+
+        <p class="text-capitalize">
+                {% if edu.currently_enrolled %}
+                    Still Enrolled
+                {% else %}
+                    {{edu.graduation_month}}/{{ edu.graduation_year }}
+                {% endif %}
+            <br>
+
+            <strong>{{ edu.degree }} in {{ edu.field_of_study }}</strong><br>
+            {{ edu.school_name }}, {{ edu.school_location }}
+        </p>
+            {% if edu.details %}
+                <p style="text-align: justify"> {{ edu.details }} </p>
+            {% endif %}
+        {% endfor %}
+        {% endif %}
+
+
+
+        <!-- LANGUAGES -->
+        {% if additional.languages %}
+        <div class="section-title">Languages</div>
+        <ul>
+        {% for lang in additional.languages|split_by_comma %}
+            <li class="text-capitalize">{{ lang }}</li>
+        {% endfor %}
+        </ul>
+        {% endif %}
+
+
+
+        <!-- INTERESTS -->
+        {% if additional.hobbies %}
+        <div class="section-title">Interests and Hobbies</div>
+        <ul>
+            {% for hobby in additional.hobbies|split_by_comma %}
+                <li class="text-capitalize">{{ hobby }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <!-- CERTIFICATIONS -->
+        {% if additional.certifications %}
+        <div class="section-title">CERTIFICATIONS</div>
+        <ul>
+            {% for cert in additional.certifications|split_by_comma %}
+                <li class="text-capitalize">{{ cert }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+{% endblock %}

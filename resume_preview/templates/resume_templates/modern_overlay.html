@@ -1,0 +1,254 @@
+{% extends "template_layout.html" %}
+{% load resume_filters %}
+
+{% block template_style %}
+
+<style>
+body{
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin:0;
+    padding:0;
+}
+
+/* OUTER FRAME */
+.frame{
+    max-width:950px;
+    margin:40px auto;
+    background:#2f3337;
+    padding:35px;
+}
+
+/* INNER PAPER */
+.resume{
+    background:#f4f4f4;
+    padding:40px;
+}
+
+/* ===== FLEX LAYOUT (REPLACES ROW + COL-4 + COL-8) ===== */
+.layout{
+    display:flex;
+}
+
+/* 4/12 ≈ 33% */
+.sidebar{
+    flex:0 0 33%;
+    border-right:1px solid #bbb;
+    padding-right:30px;
+}
+
+/* 8/12 ≈ 67% */
+.main{
+    flex:67%;
+    padding-left:40px;
+}
+
+/* NAME HEADER */
+.name-wrapper{
+    display:flex;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.name-line{
+    width:4px;
+    height:35px;
+    background:#333;
+    margin-right:15px;
+}
+
+.name{
+    font-size:30px;
+    font-weight:500;
+    color:#333;
+}
+
+/* SECTION */
+.section{
+    margin-bottom:25px;
+}
+
+.section-title{
+    font-weight:600;
+    margin-bottom:10px;
+    color:#333;
+}
+
+/* TEXT */
+p, li{
+    font-size:14px;
+    color:#333;
+    line-height:1.6;
+}
+
+ul{
+    padding-left:18px;
+    margin:0;
+}
+
+/* JOB */
+.job{
+    margin-bottom:20px;
+}
+
+.job-title{
+    font-weight:600;
+}
+
+.job-location{
+    font-style:italic;
+    font-size:13px;
+}
+
+.job-date{
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+/* Utility Classes (Bootstrap Replacements) */
+.text-capitalize{
+    text-transform:capitalize;
+}
+
+.text-justify{
+    text-align:justify;
+}
+
+.mb-4{
+    margin-bottom:1.5rem;
+}
+
+.mt-2{
+    margin-top:0.5rem;
+}
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="frame" id="resume-container">
+<div class="resume">
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="mb-4">
+            <p><strong>{{ personal_info.email  }}</strong><br>
+            {{ personal_info.phone}} <br>
+            {{personal_info.city}}, {{personal_info.country}} {{personal_info.pincode}}</p>
+        </div>
+        {% if skills %}
+        <div class="section">
+            <div class="section-title">Skills</div>
+            <ul>
+                {% for skill in skills %}
+                <li class="text-capitalize">{{ skill.name}}&nbsp;({{skill.level}})</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if educations %}
+        <div class="section">
+            <div class="section-title">Education And Training</div>
+            {% for edu in educations %}
+            <p class="text-capitalize">
+                <strong>{{edu.degree}} In {{edu.field_of_study}}</strong><br>
+                {{edu.school_name}}<br>
+                {{edu.school_location}}<br>
+                {% if edu.currently_enrolled %}
+                Still Enrolled
+                {% else %}
+                {{edu.graduation_month}}/{{ edu.graduation_year }}
+                  {% endif %} <br>
+
+            </P>
+
+                {% if edu.details %}
+                <P class="text-justify mt-2" style="text-align: justify;">
+                    {{edu.details}}
+                </p>
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if additional.languages %}
+        <div class="section">
+            <div class="section-title">Languages</div>
+            <ul>
+                {% for cert in additional.languages|split_by_comma %}
+                <li class="text-capitalize">{{cert}}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if additional.hobbies %}
+        <div class="section">
+            <div class="section-title">Interests And Hobbies</div>
+            <ul>
+                {% for cert in additional.hobbies|split_by_comma %}
+                <li class="text-capitalize">{{cert}}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if additional.certifications %}
+        <div class="section">
+            <div class="section-title">Certifications</div>
+            <ul>
+                {% for cert in additional.certifications|split_by_comma %}
+                     <li class="text-capitalize">{{ cert }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <div class="name-wrapper">
+            <div class="name-line"></div>
+            <div class="name text-capitalize">{{personal_info.first_name}}&nbsp;{{personal_info.last_name}}</div>
+        </div>
+        {% if summary %}
+        <div class="section">
+            <div class="section-title">Summary</div>
+            <p class="text-justify">
+                {{summary.content}}
+            </p>
+        </div>
+        {% endif %}
+
+        {% if experiences %}
+        <div class="section">
+            <div class="section-title">Experience</div>
+
+            {% for exp in experiences %}
+
+            <div class="job">
+                <div class="job-title text-capitalize">{{exp.employer}} – {{exp.job_title}}</div>
+                <div class="job-location text-capitalize">{{exp.city}}, {{exp.country}}</div>
+                <div class="job-date">{{exp.start_month}}/{{exp.start_year}} – {% if exp.currently_working %} Current {% else %} {{exp.end_month}}/{{exp.end_year}} {% endif %}</div>
+                {% if exp.job_summary %}
+                <p class="text-justify">{{exp.job_summary}}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</div>
+</div>
+
+{% endblock %}

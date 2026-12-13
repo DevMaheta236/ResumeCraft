@@ -1,0 +1,129 @@
+{% extends "layout.html" %}
+
+{% block title %}
+ResumeCraft - Resume Header Page
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+
+  <div class="row g-5">
+
+    <!-- LEFT SIDE : FORM -->
+
+      <div class="col-lg-7">
+
+        {% if is_edit %}
+            <h2 class="fw-bold mb-2">Update Header</h2>
+            <p class="text-muted mb-4">
+                Update your personal details below.
+            </p>
+        {% else %}
+            <h2 class="fw-bold mb-2">Let’s start with your header</h2>
+            <p class="text-muted mb-4">
+                Include your full name and multiple ways for employers to reach you.
+            </p>
+        {% endif %}
+
+      <form method="post" enctype="multipart/form-data" >
+        {% csrf_token %}
+
+        {% if resume.template.headshot == 'with_photo' %}
+        <div class="row mb-3">
+          <div class="col">
+            <label class="form-label">Profile Image&nbsp;<span class="text-danger">*</span></label>
+            {{ form.image }}
+             <div class="text-danger small">
+                {{ form.image.errors }}
+             </div>
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">First Name&nbsp;<span class="text-danger">*</span></label>
+            {{ form.first_name }}
+             <div class="text-danger small">
+                {{ form.first_name.errors }}
+             </div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Surname&nbsp;<span class="text-danger">*</span></label>
+            {{ form.last_name }}
+             <div class="text-danger small">
+                {{ form.last_name.errors }}
+             </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label class="form-label">City&nbsp;<span class="text-danger">*</span></label>
+            {{ form.city }}
+             <div class="text-danger small">
+                {{ form.city.errors }}
+             </div>
+          </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Country&nbsp;<span class="text-danger">*</span></label>
+              {{ form.country }}
+             <div class="text-danger small">
+                {{ form.country.errors }}
+             </div>
+            </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Pin Code&nbsp;<span class="text-danger">*</span></label>
+            {{ form.pincode }}
+             <div class="text-danger small">
+                {{ form.pincode.errors }}
+             </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <label class="form-label">Phone&nbsp;<span class="text-danger">*</span></label>
+
+  <div class="input-group">
+
+      {{ form.country_code }}
+      {{ form.phone }}
+
+  </div>
+              <div class="text-danger small">
+                  {{ form.phone.errors }}
+              </div>
+</div>
+
+          <div class="col-md-6">
+            <label class="form-label">Email&nbsp;<span class="text-danger">*</span></label>
+             {{ form.email }}
+             <div class="text-danger small">
+                {{ form.email.errors }}
+             </div>
+          </div>
+        </div>
+        <div class="d-flex justify-content-end">
+          <button type="submit" class="btn btn-primary px-4">
+            Continue
+          </button>
+        </div>
+      </form>
+
+
+    </div>
+
+    <!-- RIGHT SIDE : TEMPLATE PREVIEW -->
+    <div class="col-md-5 text-center mb-3">
+      <img src="{{ resume.template.template_image.url }}"
+           class="img-thumbnail">
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

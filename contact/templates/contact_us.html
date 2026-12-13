@@ -1,0 +1,105 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}
+ResumeCraft - Contact Us Page
+{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <!-- Page Title -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Contact Us</h1>
+        <p class="text-muted">We would love to hear from you!</p>
+        <hr class="w-25 mx-auto">
+    </div>
+
+    <!-- Success Message -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show auto-dismiss" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+
+        <!-- Contact Form -->
+        <div class="col-md-7">
+            <div class="card shadow-sm p-4">
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        {{ form.name }}
+                        <div class="text-danger small">
+                            {{ form.name.errors }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        {{ form.email }}
+                        <div class="text-danger small">
+                            {{ form.email.errors }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Subject</label>
+                        {{ form.subject }}
+                        <div class="text-danger small">
+                            {{ form.subject.errors }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        {{ form.message }}
+                        <div class="text-danger small">
+                            {{ form.message.errors }}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary px-4">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-md-5">
+            <div class="p-4 bg-light rounded shadow-sm">
+                <h5>Get in Touch</h5>
+                <p class="small text-muted">
+                    Have questions about ResumeCraft?
+                    Reach out and we’ll respond as soon as possible.
+                </p>
+
+                <hr>
+
+                <p class="small">
+                    <strong>Email:</strong> support@resumecraft.com
+                </p>
+
+                <p class="small">
+                    <strong>Location:</strong> New Delhi, India
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block customJS %}
+<script src="{% static 'js/script.js'  %}"></script>
+{% endblock %}

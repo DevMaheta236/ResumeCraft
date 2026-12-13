@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% load static %}
+
+{% block title %}
+ResumeCraft - Loading Page
+{% endblock %}
+
+{% block content %}
+
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+    <div class="loading-box text-center" data-redirect-url="{% url 'resume_guide' %}">
+
+        <!-- Phone Icon -->
+        <div class="phone-icon mx-auto mb-3 bg-dark"></div>
+
+        <!-- Loading Text -->
+        <p class="loading-text mb-4">Loading...</p>
+
+        <!-- Features -->
+        <div class="feature d-flex align-items-center mb-3">
+            <div class="circle me-3" id="step1"></div>
+            <span>15+ Professional Resume Designs</span>
+        </div>
+
+        <div class="feature d-flex align-items-center mb-3">
+            <div class="circle me-3" id="step2"></div>
+            <span>Recruiter-Approved Resumes</span>
+        </div>
+
+        <div class="feature d-flex align-items-center mb-3">
+            <div class="circle me-3" id="step3"></div>
+            <span>Customize & Preview Before Download</span>
+
+        </div>
+
+        <div class="feature d-flex align-items-center">
+            <div class="circle me-3" id="step4"></div>
+            <span>Export Resume in PDF Format</span>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block customJS %}
+    <script src="{% static 'js/script.js' %}"></script>
+{% endblock %}

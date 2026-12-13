@@ -1,0 +1,235 @@
+{% extends "template_layout.html" %}
+{% load resume_filters %}
+
+{% block template_style %}
+<style>
+
+body {
+    font-family: 'Georgia', serif;
+    margin: 0;
+}
+
+/* MAIN CONTAINER */
+.resume-container {
+    background: #f5f5f5;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 40px 50px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 6px;
+}
+
+/* NAME */
+.resume-name {
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+/* CONTACT */
+.resume-contact {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* SECTION TITLE */
+.section-title {
+    text-align: center;
+    font-size: 16px;
+    margin: 30px 0 15px;
+    position: relative;
+    font-weight: 600;
+}
+
+.section-title::before,
+.section-title::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: #999;
+}
+
+.section-title::before { left: 0; }
+.section-title::after { right: 0; }
+
+/* SUMMARY */
+.summary-text {
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* LIST */
+.resume-list {
+    font-size: 13px;
+    padding-left: 18px;
+    margin-top: 10px;
+}
+
+.resume-list li {
+    margin-bottom: 5px;
+    text-transform: capitalize;
+}
+
+/* SKILLS TWO COLUMN */
+.skills-row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.skills-col {
+    width: 50%;
+}
+
+/* EXPERIENCE / EDUCATION TEXT */
+.education-text {
+    font-size: 13px;
+    text-align: center;
+}
+
+/* JOB TITLE */
+.job-title {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* SPACING UTILITIES */
+.mb-2 { margin-bottom: 10px; }
+.mb-3 { margin-bottom: 15px; }
+.mt-2 { margin-top: 10px; }
+
+.bold {
+    font-weight: 600;
+}
+
+
+</style>
+
+
+{% endblock %}
+
+{% block content %}
+<div class="resume-container" id="resume-container">
+
+    <!-- ================= PERSONAL INFO ================= -->
+
+        <div class="resume-name">
+            {{ personal_info.first_name }} {{ personal_info.last_name }}
+        </div>
+
+        <div class="resume-contact">
+            {{ personal_info.phone }} |
+            {{ personal_info.email }} |
+            {{ personal_info.city }}, {{ personal_info.country }}&nbsp;{{ personal_info.pincode }}
+        </div>
+
+
+    <!-- ================= SUMMARY ================= -->
+
+    {% if summary %}
+        <div class="section-title">Summary</div>
+        <p class="summary-text" style="text-align:justify;">
+            {{ summary.content }}
+        </p>
+    {% endif %}
+
+
+    <!-- ================= SKILLS ================= -->
+
+    {% if skills %}
+        <div class="section-title">Skills</div>
+
+        <div class="skills-row">
+            {% for skill in skills %}
+                <div class="skills-col">
+                    <ul class="resume-list">
+                        <li>{{ skill.name }}&nbsp;({{ skill.level }})</li>
+                    </ul>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- ================= EXPERIENCE ================= -->
+
+    {% if experiences %}
+        <div class="section-title">Experience</div>
+
+        {% for exp in experiences %}
+            <div class="mb-3">
+                <div class="education-text">
+                    <strong class="bold">{{exp.job_title}}</strong> | {{ exp.employer }} - {{ exp.city }}, {{ exp.country }} |
+                    {{ exp.start_month }}/{{ exp.start_year }} -
+                    {% if exp.currently_working %}
+                        Current
+                    {% else %}
+                        {{ exp.end_month }}/{{exp.end_year}}
+                    {% endif %}
+                    {% if exp.job_summary %}
+                    <p class="mt-2" style="text-align: justify;font-size:13px;">{{ exp.job_summary}}</p>
+                {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <!-- ================= EDUCATION ================= -->
+
+    {% if educations %}
+        <div class="section-title">Education and Training</div>
+
+        {% for edu in educations %}
+            <div class="education-text mb-2">
+                {{ edu.school_name }} |
+                {{ edu.school_location }} | {% if edu.currently_enrolled %}Still Enrolled{% else %}{{ edu.graduation_month }}/{{ edu.graduation_year }} {% endif %}<br>
+                <strong class="bold">{{ edu.degree }} in {{ edu.field_of_study }}</strong>
+                {% if edu.details %}
+                    <p class="mt-2" style="text-align: justify;font-size: 13px;">{{ edu.details}}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <!-- ================= LANGUAGES (ADDITIONAL) ================= -->
+
+    {% if additional.languages %}
+        <div class="section-title">Languages</div>
+                    <ul class="resume-list mt-2">
+                    {% for lang in additional.languages|split_by_comma %}
+                        <li>{{ lang }}</li>
+                    {% endfor %}
+                </ul>
+    {% endif %}
+
+
+
+    {% if additional.hobbies %}
+        <div class="section-title">Interests and Hobbies</div>
+                    <ul class="resume-list mt-2">
+                    {% for hobby in additional.hobbies|split_by_comma %}
+                        <li>{{ hobby }}</li>
+                    {% endfor %}
+                </ul>
+    {% endif %}
+
+    {% if additional.certifications %}
+        <div class="section-title">Certifications</div>
+                    <ul class="resume-list mt-2">
+                    {% for cert in additional.certifications|split_by_comma %}
+                        <li>{{ cert }}</li>
+                    {% endfor %}
+                </ul>
+    {% endif %}
+
+</div>
+
+
+{% endblock %}

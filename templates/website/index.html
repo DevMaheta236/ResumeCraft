@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Resume Craft - Home Page
+{% endblock %}
+
+{% block content %}
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-section py-5">
+   <div class="container py-5">
+       <div class="row align-items-center">
+
+        <!-- LEFT: TEXT (SMALLER WIDTH) -->
+        <div class="col-lg-5 col-md-6">
+            <h1 class="fw-bold">
+                Build Professional Resumes the Smart Way
+            </h1>
+
+            <p class="text-muted mt-3">
+                ResumeCraft combines clean design and smart structure to help you create resumes that stand out in today’s job market.
+            </p>
+
+            <a href="{% url 'loading' %}" class="btn btn-primary mt-3 px-4 py-2">
+                Create new resume
+            </a>
+        </div>
+
+        <!-- RIGHT: VIDEO (BIGGER WIDTH) -->
+        <div class="col-lg-7 col-md-6 text-center">
+            <div class="video-card mx-auto">
+                <video src="/media/homePage_video.mp4" autoplay muted loop playsinline></video>
+            </div>
+        </div>
+       </div>
+    </div>
+</section>
+
+<!-- ===== RESULTS SECTION ===== -->
+<section class="results-section text-center py-5">
+    <h2>
+         Let's Craft It. Perfect It. Get Hired.
+    </h2>
+    <a href="{% url 'loading' %}" class="btn btn-primary rounded-pill px-4 mt-3">
+        Choose a Template
+    </a>
+</section>
+
+<!-- ===== FEATURES SECTION ===== -->
+<section class="features-section py-5">
+    <div class="container text-center">
+        <h2 class="mb-5">6 Features to Build Your Resume Fastest</h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-box"> Powerful Resume Builder
+                    <p>Use our potent creation templates to create the perfect resume for your next job application.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-box">Professional Templates
+                    <p>Build confidently with 15+ of potential design combinations that help you stand out for your next job application.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-box">Recruiter-Approved Resume
+                    <p>We work with recruiters to design resume templates that format automatically.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-box">Resume Preview
+                <p>You can preview your resume details and design before download it as final version of your resume.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-box">Finish Your Resume in 15 Minutes
+                    <p>ResumeCraft helps you to build your resume within 15 minutes without any pre-designing knowledge</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-box">Download as PDF
+                    <p>After filling up the resume details,you can download it as PDF so that you can share it with any Job application.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+

@@ -1,0 +1,75 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}
+ResumeCraft- Resume Additional Details Page
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+
+     {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show auto-dismiss" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="row">
+
+    <!-- LEFT: FORM -->
+    <div class="col-md-7">
+      <h4>Additional Details(Optional)</h4>
+      <p class="text-muted">
+        Add optional information to strengthen your resume.
+      </p>
+
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label">Languages</label>
+          {{ form.languages }}
+          <div class="text-danger small">
+            {{ form.languages.errors }}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Hobbies / Interests</label>
+          {{ form.hobbies }}
+          <div class="text-danger small">
+            {{ form.hobbies.errors }}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Certifications</label>
+          {{ form.certifications }}
+          <div class="text-danger small">
+            {{ form.certifications.errors }}
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between mb-5">
+            <a href="{% url 'resume_summary' resume.id %}" class="btn btn-outline-dark">Back</a>
+            <button class="btn btn-primary">Resume Preview</button>
+          </div>
+      </form>
+    </div>
+
+    <!-- RIGHT: TEMPLATE PREVIEW -->
+    <div class="col-md-5 text-center mb-3">
+      <img src="{{ resume.template.template_image.url }}"
+           class="img-thumbnail">
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block customJS %}
+<script src="{% static 'js/script.js'  %}"></script>
+{% endblock %}

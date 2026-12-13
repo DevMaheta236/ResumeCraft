@@ -1,0 +1,257 @@
+{% extends "template_layout.html" %}
+{% load resume_filters %}
+
+{% block template_style %}
+
+<style>
+body{
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* OUTER PAGE */
+.resume-wrapper{
+    max-width:900px;
+    margin: 10px auto;
+    padding:40px;
+}
+
+/* INNER BOX */
+.resume{
+    padding:50px 60px;
+}
+
+/* NAME */
+.name{
+    font-family: Georgia, "Times New Roman", serif;
+    text-align:center;
+    font-size:28px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.name-divider{
+    width:60px;
+    height:1px;
+    background:#999;
+    margin:10px auto 40px auto;
+}
+
+/* ROW (REPLACES BOOTSTRAP ROW) */
+.custom-row{
+    display:flex;
+    gap:40px;
+    width:100%;
+}
+
+/* LEFT COLUMN (8/12 ≈ 66%) */
+.left-column{
+    flex: 60%;
+}
+
+/* RIGHT COLUMN (4/12 ≈ 33%) */
+.right-column{
+    flex: 40%;
+}
+
+/* SECTION */
+.section{
+    margin-bottom:30px;
+}
+
+.section-title{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:10px;
+}
+
+p, li{
+    font-size:14px;
+    color:#333;
+    line-height:1.6;
+}
+
+ul{
+    padding-left:18px;
+    margin:0;
+}
+
+/* EXPERIENCE */
+.job{
+    margin-bottom:18px;
+}
+
+.job-title{
+    font-weight:600;
+}
+
+.job-meta{
+    font-style:italic;
+    font-size:13px;
+    margin-bottom:6px;
+}
+
+/* Optional: better text justify handling */
+.text-justify{
+    text-align:justify;
+}
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="resume-wrapper" id="resume-container">
+    <div class="resume">
+
+        <div class="name">
+            {{ personal_info.first_name|upper }}&nbsp;{{ personal_info.last_name|upper }}
+        </div>
+        <div class="name-divider"></div>
+
+        <div class="custom-row">
+
+            <!-- LEFT COLUMN -->
+            <div class="left-column">
+
+                {% if summary %}
+                <div class="section">
+                    <div class="section-title">SUMMARY</div>
+                    <p class="text-justify" style="text-align: justify;">{{ summary.content }}</p>
+                </div>
+                {% endif %}
+
+
+                {% if experiences %}
+                <div class="section">
+                    <div class="section-title">EXPERIENCE</div>
+
+                    {% for exp in experiences %}
+                    <div class="job">
+                        <div class="job-title text-capitalize">
+                            <strong>{{ exp.employer }} - {{ exp.job_title }}</strong>
+                        </div>
+
+                        <div class="job-meta text-capitalize">
+                            {{ exp.city }}, {{ exp.country }} ·
+                            {{ exp.start_month }}/{{ exp.start_year }} -
+                            {% if exp.currently_working %}
+                                Current
+                            {% else %}
+                                {{ exp.end_month }}/{{ exp.end_year }}
+                            {% endif %}
+                        </div>
+
+                        {% if exp.job_summary %}
+                            <p class="text-justify" style="text-align: justify;">{{exp.job_summary}}</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                </div>
+                {% endif %}
+
+                <!-- LANGUAGES -->
+                        {% if additional.languages %}
+        <div class="section">
+            <div class="section-title">LANGUAGES</div>
+            <ul>
+                {% for cert in additional.languages|split_by_comma %}
+                <li class="text-capitalize">{{cert}}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+                {% if additional.hobbies %}
+                <div class="section">
+                    <div class="section-title">INTERESTS AND HOBBIES</div>
+
+                    <ul>
+                        {% for hobby in additional.hobbies|split_by_comma %}
+                            <li class="text-capitalize">{{ hobby }}</li>
+                        {% endfor %}
+                    </ul>
+
+                </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+            <div class="right-column">
+
+                <!-- CONTACT -->
+                <div class="section">
+                    <div class="section-title">CONTACT</div>
+                    <p>
+                        {{ personal_info.email }}<br>
+                        {{ personal_info.phone }}<br>
+                        {{ personal_info.city }}, {{ personal_info.country }}&nbsp;{{ personal_info.pincode }}
+                    </p>
+                </div>
+
+
+                <!-- SKILLS -->
+                {% if skills %}
+                <div class="section">
+                    <div class="section-title">SKILLS</div>
+                    <ul>
+                        {% for skill in skills %}
+                            <li class="text-capitalize">{{ skill.name }}&nbsp;({{skill.level}})</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+
+                <!-- EDUCATION -->
+                {% if educations %}
+                <div class="section">
+                    <div class="section-title">EDUCATION AND TRAINING</div>
+
+                    {% for edu in educations %}
+                    <p class="text-capitalize">
+                        <strong>{{ edu.degree }} in {{ edu.field_of_study }}</strong><br>
+                        {{ edu.school_name }}<br>
+                        <em>
+                            {{ edu.school_location }} ·
+                            {% if edu.currently_enrolled %}
+                                Still Enrolled
+                            {% else %}
+                                {{edu.graduation_month}}/{{ edu.graduation_year }}
+                            {% endif %}
+                        </em>
+                    </p>
+                    {% if edu.details %}
+                        <p class="text-justify" style="text-align: justify;">{{ edu.details }}</p>
+                    {% endif %}
+                    {% endfor %}
+
+                </div>
+                {% endif %}
+
+                    <!--CERTIFICATIONS -->
+           {% if additional.certifications %}
+            <div class="section">
+                <div class="section-title">CERTIFICATIONS</div>
+                <ul>
+                    {% for cert in additional.certifications|split_by_comma %}
+                         <li class="text-capitalize">{{ cert }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+{% endblock %}

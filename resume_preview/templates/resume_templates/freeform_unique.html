@@ -1,0 +1,278 @@
+ {% extends "template_layout.html" %}
+ {% load resume_filters %}
+
+ {% block template_style %}
+
+<style>
+body{
+    font-family: Georgia, serif;
+    color:#333;
+    margin:0;
+}
+
+/* MAIN CONTAINER */
+.resume{
+    max-width:900px;
+    margin:40px auto;
+    background:#fff;
+    padding:50px;
+}
+
+/* HEADER */
+.initial-circle{
+    width:70px;
+    height:70px;
+    border:1px solid #333;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 15px;
+    font-size:22px;
+}
+
+.name{
+    text-align:center;
+    font-size:32px;
+    letter-spacing:1px;
+    margin-bottom:5px;
+}
+
+.contact{
+    text-align:center;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+/* SECTION TITLE */
+.section-title{
+    font-weight:600;
+    margin-top:30px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.section-title::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:#bbb;
+}
+
+/* TEXT */
+p, li{
+    font-size:14px;
+    line-height:1.6;
+}
+
+.justify{
+    text-align:justify;
+}
+
+.capitalize{
+    text-transform:capitalize;
+}
+
+/* SPACING */
+.mt-3{
+    margin-top:15px;
+}
+
+/* LIST */
+ul{
+    padding-left:18px;
+    margin:0;
+}
+
+/* SKILLS TWO COLUMN LAYOUT */
+.skills-row{
+    display:flex;
+    gap:40px;
+    margin-top:15px;
+}
+
+.skills-column{
+    flex:1;
+}
+
+/* EXPERIENCE LAYOUT */
+.job-row{
+    display:flex;
+    margin-top:20px;
+    gap:20px;
+}
+.small{
+    font-size: 13px;
+}
+
+.job-left{
+    width:40%;
+    font-size:14px;
+}
+
+.job-right{
+    width:60%;
+}
+</style>
+
+{% endblock %}
+
+ {% block content %}
+
+ <div class="resume" id="resume-container">
+
+    <!-- HEADER -->
+    <div class="initial-circle">
+        {{ personal_info.first_name|slice:":1"|upper }}{{ personal_info.last_name|slice:":1"|upper }}
+    </div>
+
+    <div class="name">
+        {{ personal_info.first_name|upper }}
+        {{ personal_info.last_name|upper }}
+    </div>
+
+    <div class="contact">
+        {{ personal_info.email }}  |
+        {{ personal_info.phone }}  |
+        {{ personal_info.city }},
+        {{ personal_info.country }}&nbsp;
+        {{ personal_info.pincode }}
+    </div>
+
+    <!-- SUMMARY -->
+    {% if summary %}
+    <div class="section-title">Summary</div>
+    <p class="mt-3" style="text-align: justify;">
+        {{ summary.content }}
+    </p>
+    {% endif %}
+
+    <!-- SKILLS -->
+{% if skills %}
+<div class="section-title">Skills</div>
+
+<div class="skills-row">
+
+    <div class="skills-column">
+        <ul>
+            {% for skill in skills %}
+                {% if forloop.counter0|divisibleby:2 %}
+                    <li class="capitalize">
+                        {{ skill.name }}&nbsp;({{ skill.level }})
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="skills-column">
+        <ul>
+            {% for skill in skills %}
+                {% if not forloop.counter0|divisibleby:2 %}
+                    <li class="capitalize">
+                        {{ skill.name }}&nbsp;({{ skill.level }})
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+{% endif %}
+
+    <!-- EXPERIENCE -->
+    {% if experiences %}
+    <div class="section-title">Experience</div>
+
+    {% for exp in experiences %}
+    <div class="job-row">
+
+        <div class="job-left capitalize">
+            {{ exp.employer }} |
+            {{ exp.city }}, {{ exp.country }}<br>
+
+            <strong>{{ exp.job_title }}</strong><br>
+
+            <em>
+                {{ exp.start_month }}/{{ exp.start_year }} -
+                {% if exp.currently_working %}
+                    Current
+                {% else %}
+                    {{ exp.end_month }}/{{ exp.end_year }}
+                {% endif %}
+            </em>
+        </div>
+
+        {% if exp.job_summary %}
+        <div class="job-right small"  style="text-align:justify;">
+                {{ exp.job_summary }}
+        </div>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <!-- EDUCATION -->
+    {% if educations %}
+    <div class="section-title">Education and Training</div>
+
+    {% for edu in educations %}
+    <div class="job-row">
+        <div class="job-left capitalize">
+            {{ edu.school_name }} |
+            {{ edu.school_location }}<br>
+
+            <strong>
+                {{ edu.degree }} in {{ edu.field_of_study }}
+            </strong><br>
+
+            {% if edu.currently_enrolled %}
+                Still Enrolled
+            {% else %}
+                {{ edu.graduation_month }}/{{ edu.graduation_year }}
+            {% endif %}
+        </div>
+        {% if edu.details %}
+        <div class="job-right small" style="text-align:justify;">{{ edu.details }}</div>
+        {% endif %}
+    </div>
+
+    {% endfor %}
+    {% endif %}
+
+     <!-- LANGUAGES -->
+     {% if additional.languages %}
+        <div class="section-title">Languages</div>
+            <ul class="mt-3">
+                {% for cert in additional.languages|split_by_comma %}
+                    <li class="capitalize">{{cert}}</li>
+                {% endfor %}
+            </ul>
+     {% endif %}
+
+          <!-- Interests And Hobbies  -->
+     {% if additional.hobbies %}
+        <div class="section-title">Interests and Hobbies</div>
+            <ul class="mt-3">
+                {% for cert in additional.hobbies|split_by_comma %}
+                    <li class="capitalize">{{cert}}</li>
+                {% endfor %}
+            </ul>
+     {% endif %}
+
+          <!-- Certifications -->
+     {% if additional.certifications %}
+        <div class="section-title">Certifications</div>
+            <ul class="mt-3">
+                {% for cert in additional.certifications|split_by_comma %}
+                    <li class="capitalize">{{cert}}</li>
+                {% endfor %}
+            </ul>
+     {% endif %}
+
+</div>
+
+
+{% endblock %}

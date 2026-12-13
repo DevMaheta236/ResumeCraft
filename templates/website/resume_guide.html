@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+
+{% block title %}
+ResumeCraft - Resume-Guide Page
+{% endblock %}
+
+{% block content %}
+
+<section class="how-it-works py-5">
+    <div class="container">
+
+        <!-- Heading -->
+        <h2 class="text-center fw-bold mb-5">
+            Here’s Step-by-Step Guide
+        </h2>
+
+        <!-- Cards -->
+        <div class="row g-4 justify-content-center">
+
+            <!-- Card 1 -->
+            <div class="col-md-4">
+                <div class="work-card h-100">
+                    <div class="progress-line"></div>
+                    <div class="icon mb-3">📄</div>
+                    <h5 class="fw-bold mb-3">Pick a template</h5>
+                    <ul class="list-unstyled">
+                        <li>✓ ATS-Compatible Resume Templates</li>
+                        <li>✓ Clean and modern layouts</li>
+                        <li>✓ Suitable for multiple job roles</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-4">
+                <div class="work-card h-100">
+                    <div class="progress-line"></div>
+                    <div class="icon mb-3">✏️</div>
+                    <h5 class="fw-bold mb-3">Add Content Easily</h5>
+                    <ul class="list-unstyled">
+                        <li>✓ Professionally written resume sections</li>
+                        <li>✓ Easy editing with guided input</li>
+                        <li>✓ Customize content for each job</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-4">
+                <div class="work-card h-100">
+                    <div class="progress-line"></div>
+                    <div class="icon mb-3">⬇️</div>
+                    <h5 class="fw-bold mb-3">Download & send</h5>
+                    <ul class="list-unstyled">
+                        <li>✓ PDF Download Option</li>
+                        <li>✓ One-click resume download</li>
+                        <li>✓ Shareable resume profile</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Button -->
+        <div class="text-center mt-5">
+            <a href="{% url 'template_selection'  %}" class="btn btn-primary px-5 py-3 rounded-pill">
+                Continue
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

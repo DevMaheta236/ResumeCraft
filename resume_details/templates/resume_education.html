@@ -1,0 +1,183 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}
+ResumeCraft - ResumeCraft Education Page
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show auto-dismiss" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="row">
+
+    <!-- LEFT: Education FORM -->
+    <div class="col-md-7">
+      {% if edit_mode %}
+        <h2>Update Education</h2>
+        <p class="text-muted">Let's edit your education.</p>
+      {% else %}
+        <h2>Tell us about your education</h2>
+        <p class="text-muted">Include education, training, or programs.</p>
+      {% endif %}
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">School/College Name&nbsp;<span class="text-danger">*</span></label>
+            {{ form.school_name }}
+              <div class="text-danger small">
+                {{ form.school_name.errors }}
+              </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">School/College Location&nbsp;<span class="text-danger">*</span></label>
+              {{ form.school_location }}
+              <div class="text-danger small">
+                {{ form.school_location.errors }}
+              </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Degree&nbsp;<span class="text-danger">*</span></label>
+            {{ form.degree }}
+              <div class="text-danger small">
+                {{ form.degree.errors }}
+              </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Field of Study&nbsp;<span class="text-danger">*</span></label>
+            {{ form.field_of_study }}
+              <div class="text-danger small">
+                {{ form.field_of_study.errors }}
+              </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label class="form-label">Completion Month</label>
+                {{ form.graduation_month }}
+              <div class="text-danger small">
+                {{ form.graduation_month.errors }}
+              </div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Completion Year</label>
+            {{ form.graduation_year }}
+              <div class="text-danger small">
+                {{ form.graduation_year.errors }}
+              </div>
+          </div>
+          <div class="col-md-4 mt-5 fs-5">
+            <div class="form-check">
+              {{ form.currently_enrolled }}
+              <label class="form-check-label">I'm still enrolled</label>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="mb-4">
+          <label class="form-label">Education Details</label>
+          {{ form.details }}
+            <div class="text-danger small">
+                {{ form.details.errors }}
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <a href="{% url 'resume_experience' resume.id %}" class="btn btn-outline-dark">
+            Back
+          </a>
+          <button type="submit" class="btn btn-primary">
+            {% if edit_mode %}
+              Update Education
+            {% else %}
+              + Add Education
+            {% endif %}
+          </button>
+        </div>
+
+      </form>
+
+      <hr>
+       {% if educations %}
+        <h5>Added Educations</h5>
+      {% for edu in educations %}
+        <ul class="list-group mb-3">
+            <li class="list-group-item">
+              <strong>{{ edu.degree }}, {{edu.field_of_study}}</strong>
+            </li>
+            <li class="list-group-item">
+              {{edu.school_name }}
+            </li>
+            <li class="list-group-item">
+            {{edu.school_location}}
+            </li>
+          {% if edu.details %}
+          <li class="list-group-item">
+            {{edu.details}}
+          </li>
+          {% endif %}
+          {% if edu.graduation_month and edu.graduation_year != '' %}
+          <li class="list-group-item">
+            {{ edu.graduation_month }}, {{ edu.graduation_year  }}
+            </li>
+          {% else %}
+          <li class="list-group-item">
+              <strong>Currently Enrolled Here</strong>
+            </li>
+          {% endif %}
+              <li class="list-group-item">
+                <div class="d-flex gap-2">
+
+                   <!-- EDIT -->
+                  <a href="{% url 'edit_education' resume.id edu.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+
+                 <!-- DELETE -->
+                <form method="post" action="{% url 'delete_education' resume.id edu.id %}" onsubmit="return confirm('Are you Sure you want to Delete this education?');">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline-danger">Delete</button>
+              </form>
+            </div>
+          </li>
+        </ul>
+          {% endfor %}
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+        <button name="continue" class="btn btn-primary mb-5"
+                {% if not educations %}
+                  onclick="return confirm('Are you sure you don\'t want to add your Education in your resume?')"
+                {% endif %}>
+          Continue
+        </button>
+      </form>
+    </div>
+
+   <!-- RIGHT SIDE : TEMPLATE PREVIEW -->
+    <div class="col-md-5 text-center mb-3">
+      <img src="{{ resume.template.template_image.url }}"
+           class="img-thumbnail">
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block customJS %}
+<script src="{% static 'js/script.js' %}"></script>
+{% endblock %}

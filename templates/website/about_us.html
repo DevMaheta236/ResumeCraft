@@ -1,0 +1,115 @@
+{% extends "layout.html" %}
+
+{% block title %}
+ResumeCraft - About Us Page
+{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <!-- HERO SECTION -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">About ResumeCraft</h1>
+        <p class="lead text-muted">
+            Build professional resumes effortlessly with modern templates and smart design.
+        </p>
+        <hr class="w-25 mx-auto">
+    </div>
+
+    <!-- OUR MISSION -->
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <h3 class="fw-semibold">Our Mission</h3>
+            <p class="text-muted">
+                ResumeCraft was created to help job seekers build professional,
+                modern and ATS-friendly resumes without technical knowledge.
+                We believe everyone deserves a resume that stands out.
+            </p>
+        </div>
+        <div class="col-md-6 text-center">
+            <img src="/media/mission_img.png"
+                 class="img-fluid rounded shadow-sm"
+                 alt="mission">
+        </div>
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <div class="text-center mb-4">
+        <h3 class="fw-semibold">Why Choose ResumeCraft?</h3>
+        <p class="text-muted">Simple. Fast. Professional.</p>
+    </div>
+
+    <div class="row text-center mb-5">
+        <div class="col-md-4">
+            <div class="p-4 shadow-sm rounded">
+                <h5>Easy to Use</h5>
+                <p class="small text-muted">
+                    Create your resume in minutes with our simple interface.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 shadow-sm rounded">
+                <h5>Modern Templates</h5>
+                <p class="small text-muted">
+                    Choose from professionally designed resume templates.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 shadow-sm rounded">
+                <h5>Resume Preview</h5>
+                <p class="small text-muted">
+                    You can preview your Resume Details and Design before downloading.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <div class="bg-light p-5 rounded mb-5">
+        <div class="text-center mb-4">
+            <h3 class="fw-semibold">What We Offer</h3>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <ul class="list-unstyled">
+                    <li>✔ Multiple Resume Templates</li>
+                    <li>✔ ATS-Friendly Designs</li>
+                    <li>✔ Easy Editing Interface</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul class="list-unstyled">
+                    <li>✔ PDF Download Option</li>
+                    <li>✔ Clean & Modern Layouts</li>
+                    <li>✔ Secure Data Handling</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISION SECTION -->
+    <div class="text-center mb-5">
+        <h3 class="fw-semibold">Our Vision</h3>
+        <p class="text-muted w-75 mx-auto">
+            Our goal is to become a trusted resume-building platform that empowers
+            students and professionals to confidently apply for jobs worldwide.
+        </p>
+    </div>
+
+    <!-- CALL TO ACTION -->
+    <div class="text-center">
+        <h4 class="fw-bold">Ready to Build Your Resume?</h4>
+        <a href="{% url 'loading' %}" class="btn btn-primary mt-3 px-4">
+            Get Started Now
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

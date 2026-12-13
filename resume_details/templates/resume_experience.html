@@ -1,0 +1,195 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}
+ResumeCraft - Resume Experience Page
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show auto-dismiss" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="row">
+
+    <!-- LEFT: EXPERIENCE FORM -->
+    <div class="col-md-7">
+      {% if edit_mode %}
+        <h3 class="mb-1">Update Experience</h3>
+        <p class="text-muted">Let’s edit your experience.</p>
+      {% else %}
+        <h3 class="mb-1">Let’s work on your experience</h3>
+        <p class="text-muted">Start with your most recent job first.</p>
+      {% endif %}
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Job Title&nbsp;<span class="text-danger">*</span></label>
+            {{ form.job_title }}
+              <div class="text-danger small">
+                {{ form.job_title.errors }}
+              </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Employer&nbsp;<span class="text-danger">*</span></label>
+            {{ form.employer }}
+              <div class="text-danger small">
+                {{ form.employer.errors }}
+              </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">City&nbsp;<span class="text-danger">*</span></label>
+            {{ form.city }}
+              <div class="text-danger small">
+                {{ form.city.errors }}
+              </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Country&nbsp;<span class="text-danger">*</span></label>
+            {{ form.country }}
+              <div class="text-danger small">
+                {{ form.country.errors }}
+              </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-3">
+            <label class="form-label">Start Month&nbsp;<span class="text-danger">*</span></label>
+            {{ form.start_month }}
+              <div class="text-danger small">
+                {{ form.start_month.errors }}
+              </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Start Year&nbsp;<span class="text-danger">*</span></label>
+            {{ form.start_year }}
+              <div class="text-danger small">
+                {{ form.start_year.errors }}
+              </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">End Month</label>
+            {{ form.end_month }}
+              <div class="text-danger small">
+                 {{ form.end_month.errors }}
+              </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">End Year</label>
+            {{ form.end_year }}
+              <div class="text-danger small">
+                {{ form.end_year.errors }}
+              </div>
+          </div>
+        </div>
+
+        <div class="form-check mb-3">
+          {{ form.currently_working }}
+          <label class="form-check-label">
+            I currently work here
+          </label>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Job Summary</label>
+          {{ form.job_summary }}
+            <div class="text-danger small">
+                {{ form.job_summary.errors }}
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <a href="{% url 'resume_header' resume.id %}?edit=true" class="btn btn-outline-dark">
+            Back
+          </a>
+          <button type="submit" class="btn btn-primary">
+            {% if edit_mode %}
+              Update Experience
+            {% else %}
+              + Add Experience
+            {% endif %}
+          </button>
+        </div>
+
+      </form>
+
+      <hr>
+       {% if experiences %}
+        <h5>Added Experiences</h5>
+      {% for exp in experiences %}
+        <ul class="list-group mb-3">
+            <li class="list-group-item">
+              <strong>{{ exp.job_title }}, {{ exp.employer }}</strong>
+            </li>
+          <li class="list-group-item">
+              {{ exp.city }},{{ exp.country }}
+          </li>
+          {% if exp.job_summary %}
+          <li class="list-group-item">
+              {{ exp.job_summary  }}
+          </li>
+          {% endif %}
+          <li class="list-group-item">
+              {{ exp.start_month}} / {{exp.start_year  }}
+          {% if exp.end_month and exp.end_year != '' %}
+              -> {{ exp.end_month}} / {{exp.end_year  }}
+            </li>
+          {% else %}
+          <li class="list-group-item">
+              <strong>Currently Working Here</strong>
+            </li>
+          {% endif %}
+              <li class="list-group-item">
+                <div class="d-flex gap-2">
+
+                   <!-- EDIT -->
+                  <a href="{% url 'edit_experience' resume.id exp.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+
+                 <!-- DELETE -->
+                <form method="post" action="{% url 'delete_experience' resume.id exp.id %}" onsubmit="return confirm('Are you Sure you want to Delete this experience?');">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline-danger">Delete</button>
+              </form>
+            </div>
+          </li>
+        </ul>
+          {% endfor %}
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+        <button name="continue" class="btn btn-primary mb-5"
+                {% if not experiences %}
+                  onclick="return confirm('Are you sure you don\'t want to add your experience in your resume?')"
+                {% endif %}>
+          Continue
+        </button>
+      </form>
+    </div>
+
+     <!-- RIGHT SIDE : TEMPLATE PREVIEW -->
+    <div class="col-md-5 text-center mb-3">
+      <img src="{{ resume.template.template_image.url }}"
+           class="img-thumbnail">
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block customJS %}
+<script src="{% static 'js/script.js'  %}"></script>
+{% endblock %}
